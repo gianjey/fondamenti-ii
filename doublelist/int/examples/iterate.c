@@ -59,12 +59,12 @@ int main(void) {
     // che fa uso delle primitive.
     /*Item**/ tmp = list;
     while (!DListIsEmpty(DListGetTail(tmp))) {
-        const ElemType e = DListGetHeadValue(tmp);
+        const ElemType *e = DListGetHeadValue(tmp);
         // Cose ...
         tmp = DListGetTail(tmp);
     }
     while (!DListIsEmpty(DListGetPrev(tmp))) {
-        const ElemType e = DListGetHeadValue(tmp);
+        const ElemType *e = DListGetHeadValue(tmp);
         // Cose ...
         tmp = DListGetPrev(tmp);
     }

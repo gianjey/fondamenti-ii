@@ -3,6 +3,29 @@
 </p>
 
 # Fondamenti di Informatica II e Lab - UNIMORE
+
+**English** | [Italiano](README.it.md)
+
+## About this repository
+
+This is a fork of [prittt/fondamenti-ii](https://github.com/prittt/fondamenti-ii), by Federico Bolelli (BSD 3-Clause license, copyright 2020-2021). It holds the teaching material of the course "Fondamenti di Informatica II e Lab" (Fundamentals of Computer Science II and Lab) of the Computer Engineering bachelor's degree at the University of Modena and Reggio Emilia (UNIMORE): the C "primitives" for lists, trees and heaps shown in the lectures and used in the lab exercises. The original README, below, is in Italian; the comments in the sources are in Italian too.
+
+What the repository contains:
+
+- Five data structures, each in a folder with one generic implementation (a `.h` and a `.c` file) that does not depend on the type of the elements:
+  - `list`: singly linked list.
+  - `doublelist`: doubly linked list.
+  - `tree`: binary tree.
+  - `minheap`: array-based binary min-heap.
+  - `maxheap`: array-based binary max-heap (present in the repository, although the tables of the original README do not list it).
+- `elemtype/`: the definition of `ElemType`, the type of the elements, and of its functions, for four data types: `int`, `char`, `int_vector` (a vector of `int`) and `point2d` (a point with two coordinates). A data structure must be compiled together with one of these.
+- `examples` subfolders (for instance `list/int/examples`): 24 `.c` example programs in all that use the primitives, such as ordered insertion, iteration, copying, loading a list from a text file, building a tree from a vector, heapify and heapsort.
+- `CMakeLists.txt` and `CMakeLists.examples.inc.txt`: the CMake project (minimum version 3.0.0). For every pair of data structure and element type it defines a library, and for every example an executable linked to it.
+- `doc/`, `scripts/`, the `doxygen` folders and `.github/workflows/doc.yml`: what the original author uses to generate the Doxygen documentation and the zip files and to publish them on GitHub Pages. The links to the documentation and to the downloads in the original README point to the original author's site.
+
+Build check (29 December 2026, CMake 4.3.1 with the "MinGW Makefiles" generator and MinGW gcc 15.2 on Windows). CMake 4 refuses a project whose minimum version is lower than 3.5, so the configuration needs the option `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`; `CMakeLists.txt` was not changed. With that option the 9 libraries and the 24 examples build, and all the examples run (the three `insert_ord` examples were given a number as input). To get there, three examples that gcc 15 rejects were corrected in this fork: `doublelist/int/examples/iterate.c` (lines 62 and 67) stored the pointer returned by `DListGetHeadValue` in a variable that is not a pointer, and `list/char/examples/iterate.c` and `list/char/examples/copy.c` built a list of `char` from a vector of `int`, now a vector of `ElemType` as in `additional_op.c` of the same folder. The Doxygen documentation and the scripts were not run.
+
+---
 [![License](https://img.shields.io/github/license/prittt/fondamenti-ii)](https://github.com/prittt/fondamenti-ii/blob/master/LICENSE)
 [![Docs](https://readthedocs.org/projects/pip/badge/?version=latest&style=flat)](https://github.com/prittt/fondamenti-ii/blob/master/README.md#doc)
 [![Build Status](https://travis-ci.com/prittt/fondamenti-ii.svg?token=uFxAjG3MrtqGf83nu4qz&branch=master)](https://travis-ci.com/prittt/fondamenti-ii)
