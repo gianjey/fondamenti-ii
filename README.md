@@ -25,6 +25,12 @@ What the repository contains:
 
 Build check (29 December 2026, CMake 4.3.1 with the "MinGW Makefiles" generator and MinGW gcc 15.2 on Windows). CMake 4 refuses a project whose minimum version is lower than 3.5, so the configuration needs the option `-DCMAKE_POLICY_VERSION_MINIMUM=3.5`; `CMakeLists.txt` was not changed. With that option the 9 libraries and the 24 examples build, and all the examples run (the three `insert_ord` examples were given a number as input). To get there, three examples that gcc 15 rejects were corrected in this fork: `doublelist/int/examples/iterate.c` (lines 62 and 67) stored the pointer returned by `DListGetHeadValue` in a variable that is not a pointer, and `list/char/examples/iterate.c` and `list/char/examples/copy.c` built a list of `char` from a vector of `int`, now a vector of `ElemType` as in `additional_op.c` of the same folder. The Doxygen documentation and the scripts were not run.
 
+Some of the examples, run on 30 December 2026 from the build above (the executables are named after the library and the example):
+
+| | |
+|---|---|
+| <img src="images/examples-list-tree.png" alt="Output of the examples additional_op (list of int), show (list of point2d) and tree_from_vector (binary tree)" width="560"><br>`list/int/examples/additional_op.c` (append, copy and removal on a list of `int`), `list/point2d/examples/show.c` and `tree/int/examples/tree_from_vector.c` (the tree printed in pre-order, in-order and post-order, first empty and then built from a vector) | <img src="images/examples-heap.png" alt="Output of the heapify and heapsort examples on the min-heap and on the max-heap" width="300"><br>`heapify.c` and `heapsort.c` of `minheap/int/examples`, and `heapsort.c` of `maxheap/int/examples`: the heap built from a vector, then the same data after heapsort |
+
 ---
 [![License](https://img.shields.io/github/license/prittt/fondamenti-ii)](https://github.com/prittt/fondamenti-ii/blob/master/LICENSE)
 [![Docs](https://readthedocs.org/projects/pip/badge/?version=latest&style=flat)](https://github.com/prittt/fondamenti-ii/blob/master/README.md#doc)
